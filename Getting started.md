@@ -63,5 +63,4 @@ EasySearch.searchMultiple(['cars', 'companies', ...], 'Toyota', function (err, d
 });
 ```
 
-I recommend to have a look at the detailed API parameters for createSearchIndex (initEasySearch) and the Blaze Components,
-before implementing custom solutions!
+It is recommended to have a look at the detailed API parameters for createSearchIndex (initEasySearch) and the Blaze Components, before implementing custom solutions!
