@@ -1,0 +1,68 @@
+## Get started
+### Autosuggest Example
+
+Use following code to add a autosuggest input field, which uses a Meteor.Collection as a data provider.
+
+```javascript
+// On Client and Server
+Tags = new Meteor.Collection('tags');
+
+// name is the field to search over
+Tags.initEasySearch('name');
+```
+
+```html
+{{> esAutosuggest index="tags" placeholder="Add tags"}}
+```
+
+This is all that it takes to add a "select2" like input field to your app. Get the data with the jQuery method ``esAutosuggestData()``.
+
+### Basic Searching
+
+With Easy Search, you create "Search Indexes" to search your MongoDB documents. You can use the Blaze Components or
+Javascript API to implement the frontend. There are 2 ways to create a "search index".
+
+```javascript
+EasySearch.createSearchIndex('cars', {
+    'field' : ['name', 'price'],  // required, searchable field(s)
+    'collection' : Cars,          // required, the Collection containing the data
+    'limit' : 20                  // not required, default is 10
+});
+
+// OR (Both do the exact same thing)
+
+Cars.initEasySearch(['name', 'price'], {
+    'limit' : 20
+});
+```
+
+The Blaze Components should be sufficient for most cases.
+
+```html
+<template name="search">
+    {{> esInput index="players" placeholder="Search..." }}
+
+    {{#esEach index="players"}}
+        {{> player}}
+    {{/esEach}}
+</template>
+```
+
+There are a variety of parameters that can be changed when using the Components, when creating the search index
+or / and when performing the search with the Javascript API.
+
+### Using Javascript
+
+```javascript
+EasySearch.search('cars', 'Toyota', function (err, data) {
+    // data.total contains a number of all found results
+    // data.results contains all the limited results
+});
+
+EasySearch.searchMultiple(['cars', 'companies', ...], 'Toyota', function (err, data) {
+    // Callback is called for each index 
+});
+```
+
+I recommend to have a look at the detailed API parameters for createSearchIndex (initEasySearch) and the Blaze Components,
+before implementing custom solutions!
