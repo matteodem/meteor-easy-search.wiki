@@ -2,7 +2,7 @@ All the Components are implemented on top of the Javascript API. You don't have 
 one or the other, you can for example define a custom selector and sort object for a search index and still use
 the Blaze Components with it.
 
-All the following methods are called of the global ``EasySearch`` Object.
+All the following methods are called on the global ``EasySearch`` Object.
 
 ### createSearchIndex(name, options)
 
