@@ -1,7 +1,7 @@
 There's a Component API, which is built with the client side ```Session``` API. If you have a search input defined like this ```{{> esInput id="main" index="sites"}}```, then you could do following to react upon certain events.
 
 ```javascript
-Template.searchbar.rendered = function () {
+Template.searchbar.created = function () {
     var instance = EasySearch.getComponentInstance(
     	{ id : 'main', index : 'sites' }
     );
