@@ -1,4 +1,4 @@
-### Autosuggest Example
+### Simple Autosuggest Input
 
 Use following code to add a autosuggest input field, which uses a Meteor.Collection as a data provider.
 
