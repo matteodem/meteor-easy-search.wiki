@@ -1,4 +1,4 @@
-You can set a ```use``` parameter when creating a Search Index, which is the Search Engine you want to use.
+You set a ```use``` parameter when creating a Search Index, which is the Search Engine you want to use.
 Per default it is "minimongo", which allows you to stay reactive but you can easily change it:
 
 ```javascript
