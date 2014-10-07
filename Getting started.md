@@ -1,21 +1,3 @@
-### Simple Autosuggest Input
-
-Use following code to add a autosuggest input field, which uses a Meteor.Collection as a data provider.
-
-```javascript
-// On Client and Server
-Tags = new Meteor.Collection('tags');
-
-// name is the field to search over
-Tags.initEasySearch('name');
-```
-
-```html
-{{> esAutosuggest index="tags" placeholder="Add tags"}}
-```
-
-This is all that it takes to add a "select2" like input field to your app. Get the data with the jQuery method ``esAutosuggestData()``.
-
 ### Basic Searching
 
 With Easy Search, you create "Search Indexes" to search your MongoDB documents. You can use the Blaze Components or
@@ -49,6 +31,25 @@ The Blaze Components should be sufficient for most cases.
 
 There are a variety of parameters that can be changed when using the Components, when creating the search index
 or / and when performing the search with the Javascript API.
+
+### Simple Autosuggest Input
+
+Use following code to add a autosuggest input field, which uses a Meteor.Collection as a data provider.
+
+```javascript
+// On Client and Server
+Tags = new Meteor.Collection('tags');
+
+// name is the field to search over
+Tags.initEasySearch('name');
+```
+
+```html
+{{> esAutosuggest index="tags" placeholder="Add tags"}}
+```
+
+This is all that it takes to add a "select2" like input field to your app. Get the data with the jQuery method ``esAutosuggestData()``.
+
 
 ### Using Javascript
 
