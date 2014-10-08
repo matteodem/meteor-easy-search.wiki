@@ -30,6 +30,10 @@ The Blaze Components should be sufficient for most cases.
     {{#esEach index="players"}}
         {{> player}}
     {{/esEach}}
+
+    {{#ifEsHasNoResults index="players"}}
+        <div class="no-results">No results found!</div>
+    {{/ifEsHasNoResults}}
 </template>
 ```
 
