@@ -4,6 +4,8 @@ With Easy Search, you create "Search Indexes" to search your MongoDB documents. 
 Javascript API to implement the frontend. There are 2 ways to create a "search index".
 
 ```javascript
+Cars = new Meteor.Collection('cars');
+
 EasySearch.createSearchIndex('cars', {
     'field' : ['name', 'price'],  // required, searchable field(s)
     'collection' : Cars,          // required, Mongo Collection
@@ -15,6 +17,8 @@ EasySearch.createSearchIndex('cars', {
 Cars.initEasySearch(['name', 'price'], {
     'limit' : 20
 });
+
+// Setup the publish and subscribe methods like normal...
 ```
 
 The Blaze Components should be sufficient for most cases.
