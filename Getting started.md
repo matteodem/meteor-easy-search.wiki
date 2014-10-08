@@ -6,7 +6,7 @@ Javascript API to implement the frontend. There are 2 ways to create a "search i
 ```javascript
 EasySearch.createSearchIndex('cars', {
     'field' : ['name', 'price'],  // required, searchable field(s)
-    'collection' : Cars,          // required, the Collection containing the data
+    'collection' : Cars,          // required, Mongo Collection
     'limit' : 20                  // not required, default is 10
 });
 
