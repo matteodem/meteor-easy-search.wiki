@@ -17,6 +17,7 @@ All the following methods are called on the global ``EasySearch`` Object.
 * **convertNumbers** (default: false) Strings only containing digits will be converted to a Javascript number
 * **permission** Optional function(searchString) which can be used to check for permission
 * **returnFields** Define an array of document fields to return
+* **changeResults** Return an array of results enhanced with custom changes
 
 ```javascript
 // On Client and Server
