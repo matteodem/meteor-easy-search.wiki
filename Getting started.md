@@ -56,7 +56,7 @@ Tags.initEasySearch('name');
 {{> esAutosuggest index="tags" placeholder="Add tags"}}
 ```
 
-This is all that it takes to add a "select2" like input field to your app. Get the data with the jQuery method ``esAutosuggestData()``.
+This is all that it takes to add a "select2" like input field to your app. Get the data with the jQuery method ``esAutosuggestData()``. Have a look [here](https://github.com/matteodem/meteor-easy-search/wiki/Autosuggest-Field) for an advanced example.
 
 
 ### Using Javascript
