@@ -14,7 +14,7 @@ Tags.initEasySearch(['name', 'score']);
 </template>
 
 <template name="customSuggestions">
-    <!-- The default way of Easy Search rendering the suggestions -->
+    <!-- Default way of ES rendering the suggestions -->
     {{pre}}<span class="found">{{found}}</span>{{post}}
     <!-- "doc" gives access to the suggested document -->
     {{doc.score}}
@@ -39,7 +39,7 @@ Template.playersOverview.created = function () {
 });
 Template.playersOverview.helpers({
   'suggestionTpl' : function () {
-     return Template.autosuggestItemSuggestion;
+     return Template.customSuggestions;
   }
 });
 ```
