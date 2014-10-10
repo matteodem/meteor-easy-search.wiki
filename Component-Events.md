@@ -24,3 +24,4 @@ This sets up an autorun, which is re-run everytime the value of the "event" chan
 * searchResults (found results as an array for "currentValue")
 * total (total amount of search results)
 * currentLimit (the current limitation of search results)
+* autosuggestSelected (the current suggestion(s) for autosuggest field)
