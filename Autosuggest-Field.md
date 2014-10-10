@@ -1,4 +1,4 @@
-The Easy Search Autosuggest Component can be of great help if you want to have a **select2-like** input field which let's you search through your Mongo.Collection. The following code show's you an advanced example, with a custom suggestion render template.
+The Easy Search Autosuggest Component can be of great help if you want to have a **select2-like** input field which let's you search through your Mongo.Collection.
 
 ```javascript
 // On Client and Server
