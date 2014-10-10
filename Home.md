@@ -1,1 +1,1 @@
-Welcome to the Easy-Search wiki!
+Welcome to the Easy Search wiki!
