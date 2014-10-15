@@ -1,5 +1,4 @@
-Before v1.0.0 Elastic-Search was the default. It's still here, but since it takes a bit more to setup than without it, it's not the 
-default anymore. It's still possible though by specifying it with following:
+You can use the Elastic-Search Engine by adding following:
 
 ```javascript
 EasySearch.createSearchIndex('cars', {
@@ -9,8 +8,7 @@ EasySearch.createSearchIndex('cars', {
 });
 ```
 
-Using Elastic Search not only gives you the possibility to customize the search a lot more, but it also gives you a lot more speed for more
-complicated search queries.
+Using Elastic Search not only gives you the possibility to customize the search a lot more, but it also gives you a lot more speed for more complicated search queries.
 
 ### How to install
 
