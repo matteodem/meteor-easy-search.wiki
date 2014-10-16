@@ -18,9 +18,9 @@ Template.searchbar.created = function () {
 };
 ```
 
-This sets up an autorun, which is re-run everytime the value of the "event" changes. Events that can be reacted on are stated under ___Component Values__. There's always a corresponding value which is changed and passed to the callback function.
+This sets up an autorun, which is re-run everytime the value of the "event" changes. Events that can be reacted on are stated under ___Available Values__. There's always a corresponding value which is changed and passed to the callback function.
 
-### Get Component Values
+### Retrieve Component Values
 
 You can retrieve component values like following to work with them in your app.
 
@@ -40,7 +40,7 @@ Template.searchbar.helpers({
 }); 
 ```
 
-### Component Values
+### Available Values
 
 Blaze Components can have following values associated with them.
 
