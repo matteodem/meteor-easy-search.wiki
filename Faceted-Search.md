@@ -1,0 +1,55 @@
+You can easily implement filters and faceted search with Easy-Search. Let's say you want to filter for different categories, you would probably do it like this.
+
+```html
+<template name="filters">
+  ...
+  <div class="filters">
+    <div class="filter">Nike</div>
+    <div class="filter">Adidas</div>
+    <div class="filter">Puma</div>
+  </div>
+  ...
+</template>
+```
+
+Clicking on one of those filter buttons will re-trigger the search when adding following JS code.
+
+```javascript
+// On Client and Server
+EasySearch.createSearchIndex('cars', {
+    'field' : ['name', 'description'],
+    'collection' : Products,
+    'filteredCategories' : [],
+    'query' : function (searchString) {
+        // Default query that will be used for searching
+        var query = EasySearch.getSearcher(this.use).defaultQuery(this, searchString);
+
+        // filter for categories if set
+        if (this.filteredCategories) {
+            query.categories = { $in : this.filteredCategories };
+        }
+
+        return query;
+    }
+});
+
+// Only on Client
+if (Meteor.isClient) {
+    Template.filters.events({
+      'click .filter' : function () {
+        var instance = EasySearch..getComponentInstance(
+          { index : 'products' }
+        );
+        
+        ...
+        
+        // Change the currently filteredCategories like this
+        EasySearch.changeProperty('products', 'filteredCategories', categories);
+        // Trigger the search again, to reload the new products
+        instance.triggerSearch();
+      }
+    });
+}
+```
+
+With the help of ```changeProperty``` you can change the configuration values set in ```createSearchIndex``` and then re-trigger the search with ```triggerSearch``` on the component instance. This will run through the custom query defined and since it has an if statement that covers filters, it'll only return results where the products are in one of the selected cateogries.
