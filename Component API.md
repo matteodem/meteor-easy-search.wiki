@@ -4,21 +4,45 @@ There are Component Events, which are built with the client side ```Session``` A
 
 ```javascript
 Template.searchbar.created = function () {
-    var instance = EasySearch.getComponentInstance(
-    	{ id : 'main', index : 'sites' }
-    );
+  var instance = EasySearch.getComponentInstance(
+    { id : 'main', index : 'sites' }
+  );
 
-    instance.on('searchingDone', function (searchingIsDone) {
-    	searchingIsDone && console.log('I am done!');
-    });
+  instance.on('searchingDone', function (searchingIsDone) {
+    searchingIsDone && console.log('I am done!');
+  });
 
-    instance.on('currentValue', function (val) {
-    	console.log('The user searches for ' + val);
-    });
+  instance.on('currentValue', function (val) {
+    console.log('The user searches for ' + val);
+  });
 };
 ```
 
-This sets up an autorun, which is re-run everytime the value of the "event" changes. Following events can be reacted on. There's always a corresponding value which is changed and passed to the callback function.
+This sets up an autorun, which is re-run everytime the value of the "event" changes. Events that can be reacted on are stated under ___Component Values__. There's always a corresponding value which is changed and passed to the callback function.
+
+### Get Component Values
+
+You can retrieve component values like following to work with them in your app.
+
+```javascript
+var instance;
+
+Template.searchbar.rendered = function () {
+  instance = EasySearch.getComponentInstance(
+    { id : 'main', index : 'sites' }
+  );
+};
+
+Template.searchbar.helpers({
+  isSearching: function () {
+    return instance.get('searching');
+  }
+}); 
+```
+
+### Component Values
+
+Blaze Components can have following values associated with them.
 
 * searching (true when a search is being performed)
 * searchingDone (true when the search is done)
