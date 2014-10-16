@@ -1,4 +1,6 @@
-There's a Component API, which is built with the client side ```Session``` API. If you have a search input defined like this ```{{> esInput id="main" index="sites"}}```, then you could do following to react upon certain events.
+### Handling Events
+
+There are Component Events, which are built with the client side ```Session``` API. If you have a search input defined like this ```{{> esInput id="main" index="sites"}}```, then you could do following to react upon certain events.
 
 ```javascript
 Template.searchbar.created = function () {
