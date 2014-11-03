@@ -27,7 +27,7 @@ Set up the client javascript code like following to react upon every selection c
 // Only client
 Template.playersOverview.created = function () {
   // set up reactive computation
-  Deps.autorun(function () {
+  this.autorun(function () {
     var instance = EasySearch.getComponentInstance(
         { index : 'players' }
     );
