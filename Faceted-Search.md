@@ -37,8 +37,8 @@ EasySearch.createSearchIndex('cars', {
 if (Meteor.isClient) {
     Template.filters.events({
       'click .filter' : function () {
-        var instance = EasySearch..getComponentInstance(
-          { index : 'products' }
+        var instance = EasySearch.getComponentInstance(
+          { index : 'cars' }
         );
         
         ...
