@@ -5,7 +5,7 @@ The Easy Search Autosuggest Component can be of great help if you want to have a
 Players = new Meteor.Collection('players');
 
 // name is the field to search over
-Tags.initEasySearch(['name', 'score']);
+Players.initEasySearch(['name', 'score']);
 ```
 ```html
 <template name="playersOverview">
