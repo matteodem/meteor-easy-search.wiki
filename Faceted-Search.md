@@ -17,38 +17,40 @@ Clicking on one of those filter buttons will re-trigger the search when adding f
 ```javascript
 // On Client and Server
 EasySearch.createSearchIndex('cars', {
-    'field' : ['name', 'description'],
-    'collection' : Products,
-    'filteredCategories' : [],
-    'query' : function (searchString) {
-        // Default query that will be used for searching
-        var query = EasySearch.getSearcher(this.use).defaultQuery(this, searchString);
+  'field' : ['name', 'description'],
+  'collection' : Products,
+  'params' : {
+    'filteredCategories' : []
+  },
+  'query' : function (searchString) {
+    // Default query that will be used for searching
+    var query = EasySearch.getSearcher(this.use).defaultQuery(this, searchString);
 
-        // filter for categories if set
-        if (this.filteredCategories.length > 0) {
-            query.categories = { $in : this.filteredCategories };
-        }
-
-        return query;
+    // filter for categories if set
+    if (this.filteredCategories.length > 0) {
+      query.categories = { $in : this.filteredCategories };
     }
+
+    return query;
+  }
 });
 
 // Only on Client
 if (Meteor.isClient) {
-    Template.filters.events({
-      'click .filter' : function () {
-        var instance = EasySearch.getComponentInstance(
-          { index : 'cars' }
-        );
-        
-        ...
-        
-        // Change the currently filteredCategories like this
-        EasySearch.changeProperty('products', 'filteredCategories', categories);
-        // Trigger the search again, to reload the new products
-        instance.triggerSearch();
-      }
-    });
+  Template.filters.events({
+    'click .filter' : function () {
+      var instance = EasySearch.getComponentInstance(
+        { index : 'cars' }
+      );
+
+      ...
+
+      // Change the currently filteredCategories like this
+      EasySearch.changeProperty('products', 'filteredCategories', categories);
+      // Trigger the search again, to reload the new products
+      instance.triggerSearch();
+    }
+  });
 }
 ```
 
