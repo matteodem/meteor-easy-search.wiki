@@ -33,7 +33,7 @@ more with the provided Components.
 
 **Parameters**
 * index (required, the index name)
-* classes (not required, additional classes)
+* class (not required, additional classes)
 * id (not required, id of the input)
 * placeholder (not required, placeholder)
 * event (not required, the event to listen on (only "enter" or "keyup" for now))
@@ -63,7 +63,7 @@ A way to render each found search item, having the document with all its data.
 * id (only required when also added to the esInput)
 * howMany (not required, how many docs should be loaded)
 * content (not required, the content of the load more button)
-* classes (not required, additional classes)
+* class (not required, additional classes)
 
 Making it possible to load more documents with a load more button.
 
@@ -71,7 +71,7 @@ Making it possible to load more documents with a load more button.
 
 **Parameters**
 * index (required, the index name)
-* classes (not required, additional classes)
+* class (not required, additional classes)
 * id (not required, id of the input)
 * placeholder (not required, placeholder)
 * event (not required, the event to listen on (only "enter" or "keyup" for now))
