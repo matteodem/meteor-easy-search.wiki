@@ -22,21 +22,23 @@ All the following methods are called on the global ``EasySearch`` Object.
 ```javascript
 // On Client and Server
 EasySearch.createSearchIndex('cars', {
-    'field' : ['name', 'price'],
-    'collection' : Cars,
-    'limit' : 20,
-    'onlyShowDiscounts' : true, // demo purpose configuration, can be used in query
-    'query' : function (searchString) {
-    	// Default query that will be used for searching
-    	var query = EasySearch.getSearcher(this.use).defaultQuery(this, searchString);
+  'field' : ['name', 'price'],
+  'collection' : Cars,
+  'limit' : 20,
+  'params' : {
+    'onlyShowDiscounts' : true // demo purpose configuration, can be used in query  
+  },
+  'query' : function (searchString) {
+    // Default query that will be used for searching
+    var query = EasySearch.getSearcher(this.use).defaultQuery(this, searchString);
 
-        // this contains all the configuration specified above
-        if (this.onlyShowDiscounts) {
-        	query.discount = true;
-        }
-
-        return query;
+    // this contains all the configuration specified above
+    if (this.onlyShowDiscounts) {
+      query.discount = true;
     }
+
+    return query;
+  }
 });
 ```
 
@@ -45,8 +47,8 @@ You can also call it with ``(new Meteor.Collection(...)).initEasySearch(field, o
 ```javascript
 // On Client and Server
 TestCollection.initEasySearch(['name', 'price'], {
-    'limit' : 30,
-    ...
+  'limit' : 30,
+  ...
 });
 ```
 
@@ -60,8 +62,8 @@ when "Toyota" wants to be found. ``options`` can override ``limit`` or custom fi
 ```javascript
 // On Server
 EasySearch.search('cars',  "Toyo", {
-    'limit' : 50 // override the 20, defined in createSearchIndex
-    'field' : 'name' // also only search for names
+  'limit' : 50 // override the 20, defined in createSearchIndex
+  'field' : 'name' // also only search for names
 }[, callback]);
 ```
 
@@ -73,7 +75,7 @@ so using ``changeProperty`` on the Client makes extended / faceted search possib
 ```javascript
 // On Server
 EasySearch.search('cars',  "Toyo", function (err, data) {
-    // use data.results and data.total
+  // use data.results and data.total
 });
 ```
 
@@ -84,7 +86,7 @@ gets called for every result returned for each index (if the array has 3 indexes
 
 ```javascript
 EasySearch.searchMultiple(['cars', 'people'], 'Volvo', function (error, data) {
-    // use data
+  // use data
 });
 ```
 
@@ -110,20 +112,20 @@ minimongo (default). If you want to add a custom engine do this with this method
 ```javascript
 // Server
 EasySearch.createSearcher('lucene', {
-    'createSearchIndex' : function (name, options) {
-        // Setup lucene index, care about the options defined
-    },
-    'search' : function (name, searchString, options, callback) {
-        /* 
-            Perform a search and return, call the callback
-            The return object has to look like this:
+  'createSearchIndex' : function (name, options) {
+    // Setup lucene index, care about the options defined
+  },
+  'search' : function (name, searchString, options, callback) {
+    /* 
+     Perform a search and return, call the callback
+     The return object has to look like this:
 
-            {
-                'total' : 310,
-                'results' : [Document, Document ...]
-            }
-        */
-    }
+     {
+     'total' : 310,
+     'results' : [Document, Document ...]
+     }
+     */
+  }
 });
 ```
 
