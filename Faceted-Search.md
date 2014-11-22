@@ -19,7 +19,7 @@ Clicking on one of those filter buttons will re-trigger the search when adding f
 EasySearch.createSearchIndex('cars', {
   'field' : ['name', 'description'],
   'collection' : Products,
-  'params' : {
+  'props' : {
     'filteredCategories' : []
   },
   'query' : function (searchString) {
