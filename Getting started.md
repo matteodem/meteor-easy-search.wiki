@@ -17,8 +17,6 @@ EasySearch.createSearchIndex('cars', {
 Cars.initEasySearch(['name', 'price'], {
     'limit' : 20
 });
-
-// Setup the publish and subscribe methods like normal...
 ```
 
 The Blaze Components should be sufficient for most cases.
