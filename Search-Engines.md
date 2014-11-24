@@ -13,9 +13,14 @@ EasySearch.createSearchIndex('cars', {
 
 You can choose beetween following search engines:
 
+__minimongo (default)__
+* Good for filtering over existing subscriptions
+* easily integrates within your current app
+* better for small amount of documents
+
 __mongo-db (default)__
-* Easy to set up
-* no full text indexing
+* lets you search all the docs in your collection
+* no publications / subscriptions needed
 
 __elastic-search__
 * Mature approach for bigger searches
