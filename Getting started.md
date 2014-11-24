@@ -19,7 +19,7 @@ Cars.initEasySearch(['name', 'price'], {
 });
 ```
 
-The Blaze Components should be sufficient for most cases.
+The default [search engine](https://github.com/matteodem/meteor-easy-search/wiki/Search-Engines) is "minimongo", which let's you filter through your existing subscription of documents. If you want to search all the documents in the collection, use __mongo-db__ as your engine. The Blaze Components should be sufficient for almost all cases.
 
 ```html
 <template name="search">
@@ -35,7 +35,7 @@ The Blaze Components should be sufficient for most cases.
 </template>
 ```
 
-There are a variety of parameters that can be changed when using the Components, when creating the search index
+Have a look at the different There are a variety of parameters that can be changed when using the Components, when creating the search index
 or / and when performing the search with the Javascript API.
 
 ### Simple Autosuggest Input
