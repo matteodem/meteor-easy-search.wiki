@@ -45,7 +45,7 @@ Template.searchbar.helpers({
 You can reset all the values by using clear on the component.
 
 ```javascript
-instance = EasySearch.getComponentInstance(
+var instance = EasySearch.getComponentInstance(
   { id : 'main', index : 'sites' }
 );
 
@@ -58,7 +58,7 @@ You can manually trigger search, useful for [faceted search](https://github.com/
 
 
 ```javascript
-instance = EasySearch.getComponentInstance(
+var instance = EasySearch.getComponentInstance(
   { id : 'main', index : 'sites' }
 );
 
