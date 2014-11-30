@@ -35,7 +35,7 @@ The default [search engine](https://github.com/matteodem/meteor-easy-search/wiki
 </template>
 ```
 
-Have a look at the different There are a variety of parameters that can be changed when using the Components, when creating the search index
+Have a look at the different [components](https://github.com/matteodem/meteor-easy-search/wiki/Blaze-Components). There are a variety of parameters that can be changed when using the Components, when creating the search index
 or / and when performing the search with the Javascript API.
 
 ### Simple Autosuggest Input
