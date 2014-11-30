@@ -18,6 +18,7 @@ All the following methods are called on the global ``EasySearch`` Object.
 * **permission** Optional function(searchString) which can be used to check for permission
 * **returnFields** Define an array of document fields to return
 * **changeResults** Return an array of results enhanced with custom changes
+* **props** Object that holds custom configuration, for sorting, filtering on the client (use changeProperty)
 
 ```javascript
 // On Client and Server
@@ -25,7 +26,7 @@ EasySearch.createSearchIndex('cars', {
   'field' : ['name', 'price'],
   'collection' : Cars,
   'limit' : 20,
-  'params' : {
+  'props' : {
     'onlyShowDiscounts' : true // demo purpose configuration, can be used in query  
   },
   'query' : function (searchString) {
