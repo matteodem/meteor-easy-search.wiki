@@ -62,6 +62,8 @@ var instance = EasySearch.getComponentInstance(
   { id : 'main', index : 'sites' }
 );
 
+// change filter with changeProperty on the client
+
 instance.triggerSearch();
 ```
 
