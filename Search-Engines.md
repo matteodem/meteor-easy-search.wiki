@@ -1,7 +1,6 @@
 ### Available Search Engines by Default 
 
-You can set a ```use``` parameter when creating a Search Index, which is the Search Engine you want to use.
-Per default it is "minimongo", which allows you to stay reactive but you can easily change it:
+You can set a ```use``` parameter when creating a Search Index. This paramater specifies the Search Engine you want to use. Per default it is "minimongo", which searches through your existing subscriptions of data on the collection:
 
 ```javascript
 EasySearch.createSearchIndex('cars', {
@@ -15,7 +14,6 @@ You can choose beetween following search engines:
 
 __minimongo (default)__
 * Good for filtering over existing subscriptions
-* easily integrates within your current app
 * better for small amount of documents
 
 __mongo-db (default)__
