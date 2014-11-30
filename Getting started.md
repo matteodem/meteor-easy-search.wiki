@@ -19,7 +19,7 @@ Cars.initEasySearch(['name', 'price'], {
 });
 ```
 
-The default [search engine](https://github.com/matteodem/meteor-easy-search/wiki/Search-Engines) is "minimongo", which let's you filter through your existing subscription of documents. If you want to search all the documents in the collection, use __mongo-db__ as your engine. The Blaze Components should be sufficient for almost all cases.
+The default [search engine](https://github.com/matteodem/meteor-easy-search/wiki/Search-Engines) is "minimongo", which let's you filter through your existing subscription of documents. If you want to search all the documents in the collection, use __mongo-db__ as your [engine](https://github.com/matteodem/meteor-easy-search/wiki/Search-Engines). The Blaze Components should be sufficient for almost all cases.
 
 ```html
 <template name="search">
