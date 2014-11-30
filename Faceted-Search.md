@@ -27,8 +27,8 @@ EasySearch.createSearchIndex('cars', {
     var query = EasySearch.getSearcher(this.use).defaultQuery(this, searchString);
 
     // filter for categories if set
-    if (this.filteredCategories.length > 0) {
-      query.categories = { $in : this.filteredCategories };
+    if (this.props.filteredCategories.length > 0) {
+      query.categories = { $in : this.props.filteredCategories };
     }
 
     return query;
