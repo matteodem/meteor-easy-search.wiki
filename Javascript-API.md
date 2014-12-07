@@ -29,7 +29,7 @@ EasySearch.createSearchIndex('cars', {
   'props' : {
     'onlyShowDiscounts' : true // demo purpose configuration, can be used in query  
   },
-  'query' : function (searchString) {
+  'query' : function (searchString, opts) {
     // Default query that will be used for searching
     var query = EasySearch.getSearcher(this.use).defaultQuery(this, searchString);
 
