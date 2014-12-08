@@ -34,7 +34,7 @@ EasySearch.createSearchIndex('cars', {
     var query = EasySearch.getSearcher(this.use).defaultQuery(this, searchString);
 
     // this contains all the configuration specified above
-    if (this.onlyShowDiscounts) {
+    if (this.props.onlyShowDiscounts) {
       query.discount = true;
     }
 
