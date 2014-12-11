@@ -53,6 +53,21 @@ TestCollection.initEasySearch(['name', 'price'], {
 });
 ```
 
+If you have a reactive search index (by default it is), then you have access to the publication scope inside the query method, under ```this.publicationScope```, if you want to access user information for example.
+
+```javascript
+EasySearch.createSearchIndex('players', {
+ ...
+  'query': function(searchString, opts) {
+    // Default query that will be used for the mongo-db selector
+    var query = EasySearch.getSearcher(this.use).defaultQuery(this, searchString);
+    query.userId = this.publicationScope.Id;
+    return query;
+  }
+  ...
+});
+```
+
 ### (Server) search(name, searchString, options[, callback])
 
 Search over the defined index, where the name is the same string as defined when creating the Search Index. The
