@@ -1,1 +1,1 @@
-Welcome to the Easy Search wiki!
+Please refer to the new docs: http://matteodem.github.io/meteor-easy-search/getting-started
